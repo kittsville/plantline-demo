@@ -39,6 +39,7 @@ let audioCtx = null;
 let sources = [];
 let playGeneration = 0;
 let unusedRandom = RANDOM.slice();
+let unusedRandomIntros = INTROS.random.slice();
 
 function pick(items) {
   return items[Math.floor(Math.random() * items.length)];
@@ -76,18 +77,25 @@ function clipUrl(path) {
   return `${AUDIO_ROOT}/${path}.m4a`;
 }
 
+function pickUnused(pool, items) {
+  if (pool.length === 0) {
+    pool.push(...items);
+  }
+
+  const index = Math.floor(Math.random() * pool.length);
+  return pool.splice(index, 1)[0];
+}
+
 function selectedIntro() {
   const timeOfDay = timeOfDaySelect.value;
+  if (timeOfDay === 'random') {
+    return pickUnused(unusedRandomIntros, INTROS.random);
+  }
   return pick(INTROS[timeOfDay] || INTROS.random);
 }
 
 function pickUnusedRandom() {
-  if (unusedRandom.length === 0) {
-    unusedRandom = RANDOM.slice();
-  }
-
-  const index = Math.floor(Math.random() * unusedRandom.length);
-  return unusedRandom.splice(index, 1)[0];
+  return pickUnused(unusedRandom, RANDOM);
 }
 
 function appendCallerClips(urls) {
