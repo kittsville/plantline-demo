@@ -36,6 +36,8 @@ const includeCallerCheckbox = document.getElementById('include-caller');
 const bufferingStatus = document.getElementById('buffering-status');
 
 const bufferCache = new Map();
+const encodedCache = new Map();
+const OUTRO_URL = `${AUDIO_ROOT}/outro-full.m4a`;
 let audioCtx = null;
 let sources = [];
 let playGeneration = 0;
@@ -130,9 +132,16 @@ function buildSequence() {
   return urls;
 }
 
-async function loadBuffer(url) {
-  if (bufferCache.has(url)) {
-    return bufferCache.get(url);
+function ensureAudioContext() {
+  if (!audioCtx) {
+    audioCtx = new AudioContext();
+  }
+  return audioCtx;
+}
+
+async function fetchEncoded(url) {
+  if (encodedCache.has(url)) {
+    return encodedCache.get(url);
   }
 
   const pending = (async () => {
@@ -140,8 +149,28 @@ async function loadBuffer(url) {
     if (!response.ok) {
       throw new Error(`Failed to load ${url}`);
     }
-    const data = await response.arrayBuffer();
-    return audioCtx.decodeAudioData(data);
+    return response.arrayBuffer();
+  })();
+
+  encodedCache.set(url, pending);
+  try {
+    const data = await pending;
+    encodedCache.set(url, data);
+    return data;
+  } catch (error) {
+    encodedCache.delete(url);
+    throw error;
+  }
+}
+
+async function loadBuffer(url) {
+  if (bufferCache.has(url)) {
+    return bufferCache.get(url);
+  }
+
+  const pending = (async () => {
+    const data = await fetchEncoded(url);
+    return ensureAudioContext().decodeAudioData(data.slice(0));
   })();
 
   bufferCache.set(url, pending);
@@ -153,6 +182,14 @@ async function loadBuffer(url) {
     bufferCache.delete(url);
     throw error;
   }
+}
+
+function preloadOutro() {
+  loadBuffer(OUTRO_URL).catch(() => {
+    fetchEncoded(OUTRO_URL).catch((error) => {
+      console.error(error);
+    });
+  });
 }
 
 function stopSources() {
@@ -198,10 +235,7 @@ async function playSequence() {
   scheduleBuffering(generation);
 
   try {
-    if (!audioCtx) {
-      audioCtx = new AudioContext();
-    }
-    await audioCtx.resume();
+    await ensureAudioContext().resume();
 
     const urls = buildSequence();
     const buffers = await Promise.all(urls.map(loadBuffer));
@@ -251,3 +285,4 @@ advancedOptionsToggle.addEventListener('click', () => {
 playButton.addEventListener('click', playSequence);
 stopButton.addEventListener('click', stopPlayback);
 preselectPlants();
+preloadOutro();
