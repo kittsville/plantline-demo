@@ -38,6 +38,7 @@ const bufferCache = new Map();
 let audioCtx = null;
 let sources = [];
 let playGeneration = 0;
+let unusedRandom = RANDOM.slice();
 
 function pick(items) {
   return items[Math.floor(Math.random() * items.length)];
@@ -80,6 +81,15 @@ function selectedIntro() {
   return pick(INTROS[timeOfDay] || INTROS.random);
 }
 
+function pickUnusedRandom() {
+  if (unusedRandom.length === 0) {
+    unusedRandom = RANDOM.slice();
+  }
+
+  const index = Math.floor(Math.random() * unusedRandom.length);
+  return unusedRandom.splice(index, 1)[0];
+}
+
 function appendCallerClips(urls) {
   if (!includeCallerCheckbox.checked) {
     return;
@@ -104,7 +114,7 @@ function buildSequence() {
   urls.push(clipUrl(`plant-list-start/${pick(PLANT_LIST_START)}`));
   shuffle(plants).forEach((plant) => urls.push(clipUrl(`plant_names/${plant}`)));
   urls.push(clipUrl('plant-list-end'));
-  urls.push(clipUrl(`random/${pick(RANDOM)}`));
+  urls.push(clipUrl(`random/${pickUnusedRandom()}`));
   appendCallerClips(urls);
   urls.push(clipUrl('outro-full'));
   return urls;
