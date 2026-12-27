@@ -32,6 +32,7 @@ const advancedOptionsToggle = document.getElementById('advanced-options-toggle')
 const advancedOptionsWrapper = document.getElementById('advanced-options-wrapper');
 const advancedOptionsIcon = document.getElementById('advanced-options-icon');
 const timeOfDaySelect = document.getElementById('time-of-day');
+const includeCallerCheckbox = document.getElementById('include-caller');
 
 const bufferCache = new Map();
 let audioCtx = null;
@@ -79,12 +80,23 @@ function selectedIntro() {
   return pick(INTROS[timeOfDay] || INTROS.random);
 }
 
+function appendCallerClips(urls) {
+  if (!includeCallerCheckbox.checked) {
+    return;
+  }
+
+  urls.push(clipUrl(`caller-start/${pick(CALLER_START)}`));
+  urls.push(clipUrl('pretend-caller'));
+  urls.push(clipUrl(`caller-end/${pick(CALLER_END)}`));
+}
+
 function buildSequence() {
   const plants = selectedPlants();
   const urls = [clipUrl(`intros/${selectedIntro()}`)];
 
   if (plants.length === 0) {
     urls.push(clipUrl(`empty/${pick(EMPTY)}`));
+    appendCallerClips(urls);
     urls.push(clipUrl('outro-full'));
     return urls;
   }
@@ -93,9 +105,7 @@ function buildSequence() {
   shuffle(plants).forEach((plant) => urls.push(clipUrl(`plant_names/${plant}`)));
   urls.push(clipUrl('plant-list-end'));
   urls.push(clipUrl(`random/${pick(RANDOM)}`));
-  urls.push(clipUrl(`caller-start/${pick(CALLER_START)}`));
-  urls.push(clipUrl('pretend-caller'));
-  urls.push(clipUrl(`caller-end/${pick(CALLER_END)}`));
+  appendCallerClips(urls);
   urls.push(clipUrl('outro-full'));
   return urls;
 }
