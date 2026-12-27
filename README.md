@@ -1,10 +1,6 @@
-# Web App Template
+# Plantline Demo
 
-The boilerplate for a basic web app
-
-- HTML file linking CSS/JS files
-- Material Design Components (v6)
-- Code of Conduct/MIT License
+Demo version of the backend setup for the Plantline DECT line (dial LEAF, 5323). Contains 44 audio samples with several randomisations.
 
 ## Local setup
 
