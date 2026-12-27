@@ -33,6 +33,7 @@ const advancedOptionsWrapper = document.getElementById('advanced-options-wrapper
 const advancedOptionsIcon = document.getElementById('advanced-options-icon');
 const timeOfDaySelect = document.getElementById('time-of-day');
 const includeCallerCheckbox = document.getElementById('include-caller');
+const bufferingStatus = document.getElementById('buffering-status');
 
 const bufferCache = new Map();
 let audioCtx = null;
@@ -40,6 +41,7 @@ let sources = [];
 let playGeneration = 0;
 let unusedRandom = RANDOM.slice();
 let unusedRandomIntros = INTROS.random.slice();
+let bufferingTimer = null;
 
 function pick(items) {
   return items[Math.floor(Math.random() * items.length)];
@@ -171,10 +173,29 @@ function setPlaying(isPlaying) {
   stopButton.disabled = !isPlaying;
 }
 
+function hideBuffering() {
+  if (bufferingTimer !== null) {
+    clearTimeout(bufferingTimer);
+    bufferingTimer = null;
+  }
+  bufferingStatus.hidden = true;
+}
+
+function scheduleBuffering(generation) {
+  hideBuffering();
+  bufferingTimer = setTimeout(() => {
+    bufferingTimer = null;
+    if (generation === playGeneration) {
+      bufferingStatus.hidden = false;
+    }
+  }, 1000);
+}
+
 async function playSequence() {
   const generation = ++playGeneration;
   stopSources();
   setPlaying(true);
+  scheduleBuffering(generation);
 
   try {
     if (!audioCtx) {
@@ -197,6 +218,7 @@ async function playSequence() {
       startAt += buffer.duration;
       return source;
     });
+    hideBuffering();
 
     sources[sources.length - 1].onended = () => {
       if (generation === playGeneration) {
@@ -208,6 +230,7 @@ async function playSequence() {
     if (generation === playGeneration) {
       stopSources();
       setPlaying(false);
+      hideBuffering();
     }
     console.error(error);
   }
@@ -217,6 +240,7 @@ function stopPlayback() {
   playGeneration += 1;
   stopSources();
   setPlaying(false);
+  hideBuffering();
 }
 
 advancedOptionsToggle.addEventListener('click', () => {
