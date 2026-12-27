@@ -2,36 +2,239 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <title>Webapp Template</title>
+    <title>Plantline Demo</title>
 
     <meta name="author" content="Kit Maywood">
-    <meta name="description" content="A basic structure of a webapp, for faster project creation">
+    <meta name="description" content="Testing the concept DECT station">
 
-    <meta name="twitter:card" content="summary_large_image"></meta>
-    <meta name="twitter:site" content="@kittsville"></meta>
-    <meta property="og:title" content="Webapp Template" />
-    <meta property="og:description" content="A basic structure of a webapp, for faster project creation" />
-    <!-- <meta property="og:image" content="https://example.com/assets/og-image.png" /> -->
-    <!-- <meta property="og:image:width" content="1080" />
-    <meta property="og:image:height" content="565" /> -->
+
+    <meta property="og:title" content="Plantline Demo" />
+    <meta property="og:description" content="Testing the concept DECT station" />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://example.com/" />
+    <meta property="og:url" content="https://plantline-demo.sci1.uk/" />
 
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500" rel="stylesheet">
     <link href="/assets/material-components-web.min.css" rel="stylesheet">
 
     <link href="/assets/styles.css" rel="stylesheet">
-
-    <!-- <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicons/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicons/favicon-16x16.png">
-    <link rel="shortcut icon" href="/favicon.ico"> -->
   </head>
   <body class="mdc-typography">
     <main>
-      <h1 class="mdc-typography mdc-typography--headline1">Webapp Template</h1>
+      <h1 class="mdc-typography mdc-typography--headline1">Plantline Demo</h1>
 
-      <p>A basic structure of a webapp, for faster project creation</p>
+      <p>Demo version of the backend setup for the Plantline DECT line (dial LEAF, 5323).</p>
+
+      <fieldset class="plant-list">
+        <legend>Plants</legend>
+        <div class="mdc-form-field">
+          <div class="mdc-checkbox">
+            <input type="checkbox" class="mdc-checkbox__native-control" id="plant-aloe-vera" name="plant" value="aloe-vera">
+            <div class="mdc-checkbox__background">
+              <svg class="mdc-checkbox__checkmark" viewBox="0 0 24 24">
+                <path class="mdc-checkbox__checkmark-path" fill="none" d="M1.73,12.91 8.1,19.28 22.79,4.59"></path>
+              </svg>
+              <div class="mdc-checkbox__mixedmark"></div>
+            </div>
+            <div class="mdc-checkbox__ripple"></div>
+          </div>
+          <label for="plant-aloe-vera">aloe-vera</label>
+        </div>
+        <div class="mdc-form-field">
+          <div class="mdc-checkbox">
+            <input type="checkbox" class="mdc-checkbox__native-control" id="plant-basil" name="plant" value="basil">
+            <div class="mdc-checkbox__background">
+              <svg class="mdc-checkbox__checkmark" viewBox="0 0 24 24">
+                <path class="mdc-checkbox__checkmark-path" fill="none" d="M1.73,12.91 8.1,19.28 22.79,4.59"></path>
+              </svg>
+              <div class="mdc-checkbox__mixedmark"></div>
+            </div>
+            <div class="mdc-checkbox__ripple"></div>
+          </div>
+          <label for="plant-basil">basil</label>
+        </div>
+        <div class="mdc-form-field">
+          <div class="mdc-checkbox">
+            <input type="checkbox" class="mdc-checkbox__native-control" id="plant-cacti" name="plant" value="cacti">
+            <div class="mdc-checkbox__background">
+              <svg class="mdc-checkbox__checkmark" viewBox="0 0 24 24">
+                <path class="mdc-checkbox__checkmark-path" fill="none" d="M1.73,12.91 8.1,19.28 22.79,4.59"></path>
+              </svg>
+              <div class="mdc-checkbox__mixedmark"></div>
+            </div>
+            <div class="mdc-checkbox__ripple"></div>
+          </div>
+          <label for="plant-cacti">cacti</label>
+        </div>
+        <div class="mdc-form-field">
+          <div class="mdc-checkbox">
+            <input type="checkbox" class="mdc-checkbox__native-control" id="plant-flaming-katies" name="plant" value="flaming-katies">
+            <div class="mdc-checkbox__background">
+              <svg class="mdc-checkbox__checkmark" viewBox="0 0 24 24">
+                <path class="mdc-checkbox__checkmark-path" fill="none" d="M1.73,12.91 8.1,19.28 22.79,4.59"></path>
+              </svg>
+              <div class="mdc-checkbox__mixedmark"></div>
+            </div>
+            <div class="mdc-checkbox__ripple"></div>
+          </div>
+          <label for="plant-flaming-katies">flaming-katies</label>
+        </div>
+        <div class="mdc-form-field">
+          <div class="mdc-checkbox">
+            <input type="checkbox" class="mdc-checkbox__native-control" id="plant-hostas" name="plant" value="hostas">
+            <div class="mdc-checkbox__background">
+              <svg class="mdc-checkbox__checkmark" viewBox="0 0 24 24">
+                <path class="mdc-checkbox__checkmark-path" fill="none" d="M1.73,12.91 8.1,19.28 22.79,4.59"></path>
+              </svg>
+              <div class="mdc-checkbox__mixedmark"></div>
+            </div>
+            <div class="mdc-checkbox__ripple"></div>
+          </div>
+          <label for="plant-hostas">hostas</label>
+        </div>
+        <div class="mdc-form-field">
+          <div class="mdc-checkbox">
+            <input type="checkbox" class="mdc-checkbox__native-control" id="plant-jade-plants" name="plant" value="jade-plants">
+            <div class="mdc-checkbox__background">
+              <svg class="mdc-checkbox__checkmark" viewBox="0 0 24 24">
+                <path class="mdc-checkbox__checkmark-path" fill="none" d="M1.73,12.91 8.1,19.28 22.79,4.59"></path>
+              </svg>
+              <div class="mdc-checkbox__mixedmark"></div>
+            </div>
+            <div class="mdc-checkbox__ripple"></div>
+          </div>
+          <label for="plant-jade-plants">jade-plants</label>
+        </div>
+        <div class="mdc-form-field">
+          <div class="mdc-checkbox">
+            <input type="checkbox" class="mdc-checkbox__native-control" id="plant-mint" name="plant" value="mint">
+            <div class="mdc-checkbox__background">
+              <svg class="mdc-checkbox__checkmark" viewBox="0 0 24 24">
+                <path class="mdc-checkbox__checkmark-path" fill="none" d="M1.73,12.91 8.1,19.28 22.79,4.59"></path>
+              </svg>
+              <div class="mdc-checkbox__mixedmark"></div>
+            </div>
+            <div class="mdc-checkbox__ripple"></div>
+          </div>
+          <label for="plant-mint">mint</label>
+        </div>
+        <div class="mdc-form-field">
+          <div class="mdc-checkbox">
+            <input type="checkbox" class="mdc-checkbox__native-control" id="plant-money-plants" name="plant" value="money-plants">
+            <div class="mdc-checkbox__background">
+              <svg class="mdc-checkbox__checkmark" viewBox="0 0 24 24">
+                <path class="mdc-checkbox__checkmark-path" fill="none" d="M1.73,12.91 8.1,19.28 22.79,4.59"></path>
+              </svg>
+              <div class="mdc-checkbox__mixedmark"></div>
+            </div>
+            <div class="mdc-checkbox__ripple"></div>
+          </div>
+          <label for="plant-money-plants">money-plants</label>
+        </div>
+        <div class="mdc-form-field">
+          <div class="mdc-checkbox">
+            <input type="checkbox" class="mdc-checkbox__native-control" id="plant-monstera" name="plant" value="monstera">
+            <div class="mdc-checkbox__background">
+              <svg class="mdc-checkbox__checkmark" viewBox="0 0 24 24">
+                <path class="mdc-checkbox__checkmark-path" fill="none" d="M1.73,12.91 8.1,19.28 22.79,4.59"></path>
+              </svg>
+              <div class="mdc-checkbox__mixedmark"></div>
+            </div>
+            <div class="mdc-checkbox__ripple"></div>
+          </div>
+          <label for="plant-monstera">monstera</label>
+        </div>
+        <div class="mdc-form-field">
+          <div class="mdc-checkbox">
+            <input type="checkbox" class="mdc-checkbox__native-control" id="plant-pothos" name="plant" value="pothos">
+            <div class="mdc-checkbox__background">
+              <svg class="mdc-checkbox__checkmark" viewBox="0 0 24 24">
+                <path class="mdc-checkbox__checkmark-path" fill="none" d="M1.73,12.91 8.1,19.28 22.79,4.59"></path>
+              </svg>
+              <div class="mdc-checkbox__mixedmark"></div>
+            </div>
+            <div class="mdc-checkbox__ripple"></div>
+          </div>
+          <label for="plant-pothos">pothos</label>
+        </div>
+        <div class="mdc-form-field">
+          <div class="mdc-checkbox">
+            <input type="checkbox" class="mdc-checkbox__native-control" id="plant-snake-plants" name="plant" value="snake-plants">
+            <div class="mdc-checkbox__background">
+              <svg class="mdc-checkbox__checkmark" viewBox="0 0 24 24">
+                <path class="mdc-checkbox__checkmark-path" fill="none" d="M1.73,12.91 8.1,19.28 22.79,4.59"></path>
+              </svg>
+              <div class="mdc-checkbox__mixedmark"></div>
+            </div>
+            <div class="mdc-checkbox__ripple"></div>
+          </div>
+          <label for="plant-snake-plants">snake-plants</label>
+        </div>
+        <div class="mdc-form-field">
+          <div class="mdc-checkbox">
+            <input type="checkbox" class="mdc-checkbox__native-control" id="plant-spider-plants" name="plant" value="spider-plants">
+            <div class="mdc-checkbox__background">
+              <svg class="mdc-checkbox__checkmark" viewBox="0 0 24 24">
+                <path class="mdc-checkbox__checkmark-path" fill="none" d="M1.73,12.91 8.1,19.28 22.79,4.59"></path>
+              </svg>
+              <div class="mdc-checkbox__mixedmark"></div>
+            </div>
+            <div class="mdc-checkbox__ripple"></div>
+          </div>
+          <label for="plant-spider-plants">spider-plants</label>
+        </div>
+        <div class="mdc-form-field">
+          <div class="mdc-checkbox">
+            <input type="checkbox" class="mdc-checkbox__native-control" id="plant-tomato-seedlings" name="plant" value="tomato-seedlings">
+            <div class="mdc-checkbox__background">
+              <svg class="mdc-checkbox__checkmark" viewBox="0 0 24 24">
+                <path class="mdc-checkbox__checkmark-path" fill="none" d="M1.73,12.91 8.1,19.28 22.79,4.59"></path>
+              </svg>
+              <div class="mdc-checkbox__mixedmark"></div>
+            </div>
+            <div class="mdc-checkbox__ripple"></div>
+          </div>
+          <label for="plant-tomato-seedlings">tomato-seedlings</label>
+        </div>
+        <div class="mdc-form-field">
+          <div class="mdc-checkbox">
+            <input type="checkbox" class="mdc-checkbox__native-control" id="plant-tradescantia" name="plant" value="tradescantia">
+            <div class="mdc-checkbox__background">
+              <svg class="mdc-checkbox__checkmark" viewBox="0 0 24 24">
+                <path class="mdc-checkbox__checkmark-path" fill="none" d="M1.73,12.91 8.1,19.28 22.79,4.59"></path>
+              </svg>
+              <div class="mdc-checkbox__mixedmark"></div>
+            </div>
+            <div class="mdc-checkbox__ripple"></div>
+          </div>
+          <label for="plant-tradescantia">tradescantia</label>
+        </div>
+      </fieldset>
+
+      <p id="advanced-options-toggle"><span id="advanced-options-icon">►</span>Advanced Options</p>
+      <div id="advanced-options-wrapper" hidden>
+        <label for="time-of-day">Time of day</label>
+        <select id="time-of-day">
+          <option value="random">Random</option>
+          <option value="morning">Morning</option>
+          <option value="afternoon">Afternoon</option>
+          <option value="night">Night</option>
+        </select>
+      </div>
+
+      <div class="controls">
+        <button type="button" class="mdc-button mdc-button--raised" id="play-button">
+          <span class="mdc-button__ripple"></span>
+          <span class="mdc-button__label">Play</span>
+        </button>
+        <button type="button" class="mdc-button mdc-button--outlined" id="stop-button" disabled>
+          <span class="mdc-button__ripple"></span>
+          <span class="mdc-button__label">Stop</span>
+        </button>
+      </div>
+
+      <h2>But why?</h2>
+      <p>Sue was saying it's been difficult to get the word out about the plant exchange at The Greenhouse. People think it's like the swap shop where you have to pay if you're not exchanging. Also people don't know what plants are available. So...what if the available plants got publicised over DECT and info beamers via semi-live updating? Pre-generated audio samples that get merged together via a web interface. I check the greenhouse twice a day and update the list of plants available.</p>
     </main>
 
     <footer>
